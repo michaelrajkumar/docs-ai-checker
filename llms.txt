@@ -1,0 +1,23 @@
+# docs-ai-checker
+
+> A Python CLI that measures how well a folder of Markdown documentation answers questions when an AI reads it. It asks Claude your questions using only the docs, grades each answer against an expected answer, and checks every page for structure problems (duplicate titles, missing descriptions, "above"/"below" references, pages that aren't self-contained).
+
+Two commands: `docs-ai-checker answer-test` (accuracy % and per-question report; `--mode full` gives Claude every page, `--mode index` makes it choose one page from titles and descriptions, like a retrieval agent) and `docs-ai-checker structure` (issues per page as JSON; `--no-llm` skips the one Claude-based rule). Needs Python 3.10+ and `ANTHROPIC_API_KEY`.
+
+## Docs
+
+- [README](README.md): quickstart, how it works, configuration reference, troubleshooting, limitations
+- [SKILL.md](SKILL.md): instructions for an AI agent running this tool on someone's docs
+- [Questions file format](README.md#questions-file): YAML list of `question` and `expected`
+- [Rules file format](README.md#rules-file): enable, disable and tune the four structure rules
+
+## Examples
+
+- [Case study](case-study/mkdocs/README.md): MkDocs docs before and after adding page descriptions; index-mode accuracy 95% → 100% over 3 runs each
+- [Sample answer report](examples/answer-test-report.txt): output of `answer-test` on the bundled Kestrel Pay sample
+- [Sample structure issues](examples/structure-issues.json): output of `structure` on the same sample
+
+## Optional
+
+- [Source code](docs_ai_checker/): cli.py, docs.py, llm.py, answer_test.py, structure.py
+- [Sample docs](sample/docs/): a fictional payments API with deliberate structure problems

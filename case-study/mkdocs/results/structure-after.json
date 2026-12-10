@@ -1,0 +1,469 @@
+{
+  "pages": [
+    {
+      "file": "about/contributing.md",
+      "title": "Contributing to MkDocs",
+      "issues": []
+    },
+    {
+      "file": "about/license.md",
+      "title": "License",
+      "issues": [
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"Redistributions of source code must retain the above copyright notice, this list\". Link to or name the section instead.",
+          "line": 27
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"reproduce the above copyright notice, this list of conditions and the following\". Link to or name the section instead.",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "file": "about/release-notes.md",
+      "title": "Release Notes",
+      "issues": [
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'below': \"Any of the below methods of declaring an anchor will be detected by MkDocs:\". Link to or name the section instead.",
+          "line": 168
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"*   Fields of `File` are computed on demand but cached. Only the three above attributes are primary ones, and partly also [`dest_uri`][mkdocs.structure.files.File.dest_uri]. This way, it is possible to, for example, overwrite `dest_uri` of a `File`, and `abs_dest_path` will be calculated based on it. However you need to clear the attribute first using `del f.abs_dest_path`, because the values are cached.\". Link to or name the section instead.",
+          "line": 240
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'below': \"The way it works is by scanning `mkdocs.yml` for `themes:`, `plugins:`, `markdown_extensions:` items and doing a reverse lookup based on a large list of known projects (catalog, see below).\". Link to or name the section instead.",
+          "line": 336
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"There is a new config `not_in_nav`. With it, you can mark particular patterns of files as exempt from the above `omitted_files` warning type; no messages will be printed for them anymore. (As a corollary, setting this config to `*` is the same as ignoring `omitted_files` altogether.)\". Link to or name the section instead.",
+          "line": 399
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"Validation of links (described above) is also affected by `exclude_docs`. During `mkdocs serve` the messages explain the interaction, whereas during `mkdocs build` excluded files are as good as nonexistent.\". Link to or name the section instead.",
+          "line": 421
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'below': \"**At first this is only supported in built-in themes, other themes need to follow up, see below.**\". Link to or name the section instead.",
+          "line": 469
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"*   Breaking change: `config.extra_javascript` is no longer a plain list of strings, but instead a list of `ExtraScriptValue` items. So you can no longer treat the list values as strings. If you want to keep compatibility with old versions, just always reference the items as `str(item)` instead. And you can still append plain strings to the list if you wish. See information about `<script>` tags above. Context: #3237\". Link to or name the section instead.",
+          "line": 489
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"#### Relative paths in the nav can traverse above the root\". Link to or name the section instead.",
+          "line": 543
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"Regression in 1.2 - relative paths in the nav could no longer traverse above the site's root and were truncated to the root. Although such traversal is discouraged and produces a warning, this was a documented behavior. The behavior is now restored.\". Link to or name the section instead.",
+          "line": 545
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"* `mkdocs build -f -` (described directly above).\". Link to or name the section instead.",
+          "line": 561
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"* `mkdocs serve --clean` (described above).\". Link to or name the section instead.",
+          "line": 562
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"*   `extra_javascript` underwent a change that can break plugins in rare cases, and it requires attention from theme developers. See respective entries above.\". Link to or name the section instead.",
+          "line": 567
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'below': \"The changes included in the refactor are summarized below.\". Link to or name the section instead.",
+          "line": 1327
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'below': \"been introduced, which are summarized below.\". Link to or name the section instead.",
+          "line": 1356
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'below': \"As you can see below, the new URLs are much more sensible.\". Link to or name the section instead.",
+          "line": 1370
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'below': \"and user created and third-party templates should be updated as outlined below:\". Link to or name the section instead.",
+          "line": 1684
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'below': \"and user created and third-party templates should be updated as outlined below:\". Link to or name the section instead.",
+          "line": 1781
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'Below': \"Below is a summary of all of the changes made to the global context:\". Link to or name the section instead.",
+          "line": 1818
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"* Fixes an issue with permalink markers showing when the mouse was far above them (#843)\". Link to or name the section instead.",
+          "line": 1923
+        }
+      ]
+    },
+    {
+      "file": "dev-guide/README.md",
+      "title": "Developer Guide",
+      "issues": [
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'below': \"below, or use the *next* and *previous* buttons in the navigation bar at the\". Link to or name the section instead.",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "file": "dev-guide/api.md",
+      "title": "API reference",
+      "issues": []
+    },
+    {
+      "file": "dev-guide/plugins.md",
+      "title": "MkDocs Plugins",
+      "issues": [
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"When the user's configuration is loaded, the above scheme will be used to\". Link to or name the section instead.",
+          "line": 174
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"message. Therefore, MkDocs will catch any of the errors listed above, retrieve\". Link to or name the section instead.",
+          "line": 462
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"> MkDocs now provides a `get_plugin_logger()` convenience function that returns a logger like the above that is also prefixed with the plugin's name.\". Link to or name the section instead.",
+          "line": 516
+        }
+      ]
+    },
+    {
+      "file": "dev-guide/themes.md",
+      "title": "Developing Themes",
+      "issues": [
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"> parts of a built-in theme. For example, with the above layout and if you set\". Link to or name the section instead.",
+          "line": 60
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"The theme must include the HTML that links the items from these configs, otherwise the configs will be non-functional. You can see the recommended way to render both of them in the [base example above](#basic-theme).\". Link to or name the section instead.",
+          "line": 135
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'below': \"* [config.theme.locale](../user-guide/configuration.md#locale) (See also [Theme Configuration](#locale) below)\". Link to or name the section instead.",
+          "line": 247
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"In this example we define a `source` property above the page title:\". Link to or name the section instead.",
+          "line": 391
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'below': \"of those attributes as defined below:\". Link to or name the section instead.",
+          "line": 521
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"See how to use it in the [base example above](#basic-theme)\". Link to or name the section instead.",
+          "line": 694
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"above HTML. The form input for the user to type the search query must be\". Link to or name the section instead.",
+          "line": 742
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'below': \"described below.\". Link to or name the section instead.",
+          "line": 860
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"> If the locale was set to `fr_CA` (Canadian French), then the above template\". Link to or name the section instead.",
+          "line": 964
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"With the above changes, your theme should now be ready to install. This can be\". Link to or name the section instead.",
+          "line": 1003
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'below': \"built-in themes, the sections below outline how to enable and make use of the\". Link to or name the section instead.",
+          "line": 1034
+        }
+      ]
+    },
+    {
+      "file": "dev-guide/translations.md",
+      "title": "Translations",
+      "issues": [
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'below': \"translation by following the steps below.\". Link to or name the section instead.",
+          "line": 58
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"The above command will create a file structure as follows:\". Link to or name the section instead.",
+          "line": 116
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'below': \"below to update the theme's `messages.po` file:\". Link to or name the section instead.",
+          "line": 133
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"The above command results in the following file structure:\". Link to or name the section instead.",
+          "line": 186
+        }
+      ]
+    },
+    {
+      "file": "getting-started.md",
+      "title": "Getting Started with MkDocs",
+      "issues": []
+    },
+    {
+      "file": "index.md",
+      "title": "MkDocs",
+      "issues": []
+    },
+    {
+      "file": "user-guide/README.md",
+      "title": "User Guide",
+      "issues": [
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'below': \"page listed below, or use the *next* and *previous* buttons in the navigation\". Link to or name the section instead.",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "file": "user-guide/choosing-your-theme.md",
+      "title": "Choosing your Theme",
+      "issues": [
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'below': \"[readthedocs](#readthedocs)), as documented below. However, many [third party\". Link to or name the section instead.",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "file": "user-guide/cli.md",
+      "title": "Command Line Interface",
+      "issues": []
+    },
+    {
+      "file": "user-guide/configuration.md",
+      "title": "Configuration",
+      "issues": [
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'below': \"For more flexibility, see [edit_uri_template](#edit_uri_template) below.\". Link to or name the section instead.",
+          "line": 117
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"In the above example, the first two items point to local files while the third\". Link to or name the section instead.",
+          "line": 271
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"In the above example, two different styles of external links are used. First,\". Link to or name the section instead.",
+          "line": 287
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'below': \"The defaults of some of the behaviors already differ from MkDocs 1.4 and below - they were ignored before.\". Link to or name the section instead.",
+          "line": 422
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'below': \">? EXAMPLE: **Configure MkDocs 1.6 to behave like MkDocs 1.4 and below (reduce strictness):**\". Link to or name the section instead.",
+          "line": 424
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"Note how in the above examples we omitted the 'nav' and 'links' keys. Here `absolute_links:` means setting both `nav: absolute_links:` and `links: absolute_links:`.\". Link to or name the section instead.",
+          "line": 443
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"NOTE: `*.js` and `*.css` files, just like any other type of file, are always copied from `docs_dir` into the site's deployed copy, regardless if they're linked to the pages via the above configs or not.\". Link to or name the section instead.",
+          "line": 630
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"In the above examples, each extension is a list item (starts with a `-`). As an\". Link to or name the section instead.",
+          "line": 799
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"Therefore, the last example above could also be defined as follows:\". Link to or name the section instead.",
+          "line": 802
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"In the above examples, each plugin is a list item (starts with a `-`). As an\". Link to or name the section instead.",
+          "line": 936
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"the last example above could also be defined as follows:\". Link to or name the section instead.",
+          "line": 939
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"In that case, the above configuration would be deep merged with `base.yml` and\". Link to or name the section instead.",
+          "line": 1224
+        }
+      ]
+    },
+    {
+      "file": "user-guide/customizing-your-theme.md",
+      "title": "Customizing Your Theme",
+      "issues": [
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"In the above example, the `htmltitle` block defined in your custom `main.html` file\". Link to or name the section instead.",
+          "line": 152
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"Starting the with directory structure above (truncated):\". Link to or name the section instead.",
+          "line": 187
+        }
+      ]
+    },
+    {
+      "file": "user-guide/deploying-your-docs.md",
+      "title": "Deploying your docs",
+      "issues": []
+    },
+    {
+      "file": "user-guide/installation.md",
+      "title": "MkDocs Installation",
+      "issues": [
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"> If you are using Windows, some of the above commands may not work\". Link to or name the section instead.",
+          "line": 87
+        }
+      ]
+    },
+    {
+      "file": "user-guide/localizing-your-theme.md",
+      "title": "Localizing Your Theme",
+      "issues": []
+    },
+    {
+      "file": "user-guide/writing-your-docs.md",
+      "title": "Writing your docs",
+      "issues": [
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'below': \"[Writing with Markdown](#writing-with-markdown) below), and placed in the\". Link to or name the section instead.",
+          "line": 15
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'below': \"pages](#index-pages) below for details). Any of the following file\". Link to or name the section instead.",
+          "line": 29
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"pages. Given the above layout, pages would be generated for the following URLs:\". Link to or name the section instead.",
+          "line": 49
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'below': \"[how to link to images and media](#linking-to-images-and-media) below for details.\". Link to or name the section instead.",
+          "line": 81
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"For that reason, the homepage in all of the examples above has been named\". Link to or name the section instead.",
+          "line": 87
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"source files for the above configuration would be located at `docs/index.md` and\". Link to or name the section instead.",
+          "line": 124
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"The above example will result in two navigation items being created at the top\". Link to or name the section instead.",
+          "line": 127
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"With the above configuration we have three top level items: \"Home\", \"User Guide\"\". Link to or name the section instead.",
+          "line": 156
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'below': \"MkDocs includes some extensions by default, which are highlighted below.\". Link to or name the section instead.",
+          "line": 188
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'below': \"specifically for MkDocs as outlined below.\". Link to or name the section instead.",
+          "line": 201
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"Note that if you would like to define multiple of the above settings, you must\". Link to or name the section instead.",
+          "line": 294
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"additional sources in the above list.\". Link to or name the section instead.",
+          "line": 395
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"YAML is able to detect data types. Therefore, in the above example, the values\". Link to or name the section instead.",
+          "line": 420
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "pages": 19,
+    "pages_with_issues": 12,
+    "issues": 70,
+    "rules_skipped": [
+      "self_contained"
+    ]
+  }
+}

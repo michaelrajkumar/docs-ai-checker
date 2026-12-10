@@ -1,0 +1,264 @@
+{
+  "mode": "full",
+  "model": "claude-opus-5-5",
+  "total": 20,
+  "correct": 20,
+  "wrong": 0,
+  "errors": 0,
+  "accuracy": 100.0,
+  "results": [
+    {
+      "id": "base-url",
+      "question": "What is the base URL of the Kestrel Pay API?",
+      "expected": "https://api.kestrelpay.example/v1 (HTTPS only, TLS 1.2 or later).",
+      "answer": "The base URL is https://api.kestrelpay.example/v1. The API accepts HTTPS only (TLS 1.2 or later), and plain HTTP requests are rejected.",
+      "citations": [
+        "overview.md"
+      ],
+      "invalid_citations": [],
+      "verdict": "correct",
+      "reason": "The candidate gives the same base URL and the same HTTPS-only, TLS 1.2+ requirement. The note that plain HTTP is rejected is an extra detail that agrees with the expected answer."
+    },
+    {
+      "id": "auth-header",
+      "question": "How do I send my API key with a request?",
+      "expected": "As a bearer token in the Authorization header, e.g. \"Authorization: Bearer kp_test_...\".",
+      "answer": "Send your secret API key as a bearer token in the `Authorization` header of each request:\n\n```\nAuthorization: Bearer kp_test_51Hx...\n```\n\nPick the key that matches the mode you're working in:\n- `kp_live_...` for live requests that move real money.\n- `kp_test_...` for test mode.\n\nYou can find your keys in the dashboard under **Developers > API keys**.\n\nOnly send secret keys from your server. Never put them in client-side code or a public repository. Publishable keys (`pk_live_` / `pk_test_`) are only for tokenizing card details in the browser or app.\n\nIf the key is missing or invalid, the request fails with HTTP 401 and error type `authentication_error`.",
+      "citations": [
+        "authentication.md",
+        "errors.md"
+      ],
+      "invalid_citations": [],
+      "verdict": "correct",
+      "reason": "The candidate says to send the key as a bearer token in the Authorization header and gives the kp_test_ example, which matches the expected answer. The added details contradict nothing in it."
+    },
+    {
+      "id": "event-types",
+      "question": "Which webhook event types can I receive?",
+      "expected": "payment.succeeded, payment.failed, payment.requires_action, refund.succeeded, refund.failed, customer.created and customer.deleted.",
+      "answer": "Kestrel Pay can send you these webhook event types:\n\n- `payment.succeeded`: a payment's status becomes `succeeded`.\n- `payment.failed`: a payment's status becomes `failed`.\n- `payment.requires_action`: a payment needs a customer step, such as 3-D Secure.\n- `refund.succeeded`: a refund completes.\n- `refund.failed`: a refund fails.\n- `customer.created`: a customer is created.\n- `customer.deleted`: a customer is deleted.\n\nEach webhook request body is an event object. Its `type` field holds the event type, and its `data` field holds the related object. Kestrel Pay keeps events for 30 days. You can list recent ones with `GET /v1/events`, for example to recover after your endpoint was down for longer than the 3-day retry window.",
+      "citations": [
+        "webhook-events.md"
+      ],
+      "invalid_citations": [],
+      "verdict": "correct",
+      "reason": "The candidate lists the same seven event types as the expected answer and leaves none out. The extra details about the event object, retention and retries do not contradict the expected answer."
+    },
+    {
+      "id": "publishable-key",
+      "question": "Can I use a publishable key to create a payment from my server?",
+      "expected": "No. Publishable keys (pk_live_/pk_test_) are client-side only, for tokenizing card details; server-side requests use a secret key.",
+      "answer": "No. According to the documentation, publishable keys (prefixed `pk_live_` / `pk_test_`) are for client-side use only, to tokenize card details in the browser or app. Server-side requests use a secret key: `kp_live_` for live mode (real money) or `kp_test_` for test mode. Send the secret key as a bearer token in the `Authorization` header, for example `Authorization: Bearer kp_test_51Hx...`. A typical flow is to tokenize the card on the client with the publishable key. Your server then creates the payment with `POST /v1/payments`, passing the token (`pm_...`) as `payment_method` and authenticating with the secret key. Keep the secret key out of client-side code and public repositories. The documentation doesn't say exactly what error a publishable key would return on this endpoint. It does say that requests without a valid key fail with HTTP 401 and error type `authentication_error`.",
+      "citations": [
+        "authentication.md",
+        "payments.md"
+      ],
+      "invalid_citations": [],
+      "verdict": "correct",
+      "reason": "The candidate says no, and it states that publishable keys are client-side only and used for tokenizing card details. It also says server-side requests use a secret key. That matches every fact in the expected answer, and its extra details don't contradict it."
+    },
+    {
+      "id": "key-roll",
+      "question": "After I roll a secret key, how long does the old key keep working?",
+      "expected": "24 hours.",
+      "answer": "The old key keeps working for 24 hours after you roll it. Rolling creates the new key right away, so you have that 24-hour window to deploy the new key without downtime. After that, the old key stops working. You roll a key in the dashboard, for example if it may have leaked.",
+      "citations": [
+        "authentication.md"
+      ],
+      "invalid_citations": [],
+      "verdict": "correct",
+      "reason": "The candidate says the old key keeps working for 24 hours, which matches the expected answer. The other details it adds do not contradict it."
+    },
+    {
+      "id": "amount-format",
+      "question": "How do I charge 10.50 USD?",
+      "expected": "Send amount 1050 (an integer in the smallest currency unit, cents) with currency \"usd\".",
+      "answer": "Send a POST request to /v1/payments (base URL https://api.kestrelpay.example/v1, HTTPS only).\n\nAuthenticate with your secret key as a bearer token in the header `Authorization: Bearer kp_live_...`. Use a `kp_test_...` key if you are testing. Send a JSON body with the header `Content-Type: application/json`.\n\nThe body needs these required parameters:\n- `amount`: 1050. Amounts are integers in the currency's smallest unit, so 1050 means 10.50 USD.\n- `currency`: \"usd\", a lowercase ISO 4217 code.\n- `payment_method`: a tokenized card (`pm_...`) or a saved customer payment method.\n\nYou can also add these optional parameters:\n- `customer`: a `cus_...` ID to link the payment to a customer.\n- `capture_method`: `automatic` (the default) or `manual`.\n\nExample:\n```\nPOST https://api.kestrelpay.example/v1/payments\nAuthorization: Bearer kp_test_...\nContent-Type: application/json\n\n{\"amount\": 1050, \"currency\": \"usd\", \"payment_method\": \"pm_...\"}\n```\n\nWith the default automatic capture, the payment's status becomes `succeeded` once the money is collected. If you use `manual`, the card is only authorized, and you must capture the payment with POST /v1/payments/{id}/capture within 7 days. Otherwise the payment is canceled automatically.\n\nTo retry safely after a network error without charging twice, add an `Idempotency-Key` header, such as a UUID.",
+      "citations": [
+        "payments.md",
+        "authentication.md",
+        "overview.md",
+        "idempotency.md"
+      ],
+      "invalid_citations": [],
+      "verdict": "correct",
+      "reason": "The candidate says to send amount 1050, an integer in the smallest currency unit, with currency \"usd\", which matches the expected answer. The other details it adds are not contradicted by the expected answer."
+    },
+    {
+      "id": "currencies",
+      "question": "Which currencies does Kestrel Pay support?",
+      "expected": "usd, eur, gbp, inr and thb.",
+      "answer": "Kestrel Pay supports five currencies for payments: `usd`, `eur`, `gbp`, `inr` and `thb`. When you create a payment, pass the `currency` parameter as a three-letter ISO 4217 code in lowercase.",
+      "citations": [
+        "payments.md"
+      ],
+      "invalid_citations": [],
+      "verdict": "correct",
+      "reason": "The candidate lists the same five currencies as the expected answer: usd, eur, gbp, inr and thb. The added note about the lowercase ISO code format is extra detail and contradicts nothing."
+    },
+    {
+      "id": "capture-window",
+      "question": "With manual capture, how long do I have to capture a payment, and what happens if I miss it?",
+      "expected": "7 days; after that the authorization expires and the payment is canceled automatically.",
+      "answer": "With `capture_method: manual`, Kestrel Pay only authorizes the card. You must capture the payment with `POST /v1/payments/{id}/capture` within 7 days.\n\nIf you miss that window, the authorization expires and the payment is canceled automatically.\n\nYou can also capture less than the authorized amount, but only once.",
+      "citations": [
+        "payments.md"
+      ],
+      "invalid_citations": [],
+      "verdict": "correct",
+      "reason": "The candidate gives the same 7-day window and says the authorization expires and the payment is canceled automatically, matching the expected answer. Its extra details don't contradict it."
+    },
+    {
+      "id": "cancel-vs-refund",
+      "question": "A payment was already captured. Can I cancel it?",
+      "expected": "No. Cancel only works before capture; for a captured payment you create a refund instead.",
+      "answer": "No. Cancelling only works on a payment that hasn't been captured yet (`POST /v1/payments/{id}/cancel`). Once a payment has been captured, the way to return the money is to create a refund with `POST /v1/refunds`, passing the payment ID (`pay_...`) as `payment`.\n\nA few things to know about refunds:\n- You can refund the full amount, which is the default if you leave out `amount`, or issue several partial refunds until they add up to the original payment amount.\n- Refunds must be created within 180 days of the original payment.\n- Kestrel Pay's processing fee on the original payment is not returned.\n- A succeeded refund usually appears on the customer's statement within 5 to 10 business days, depending on their bank.",
+      "citations": [
+        "payments.md",
+        "refunds.md"
+      ],
+      "invalid_citations": [],
+      "verdict": "correct",
+      "reason": "The candidate says a captured payment can't be cancelled, since cancel only works before capture, and that a refund must be created instead. That matches the expected answer. The extra refund details don't contradict it."
+    },
+    {
+      "id": "refund-window",
+      "question": "How long after a payment can I still refund it?",
+      "expected": "Up to 180 days after the original payment.",
+      "answer": "You must create a refund within 180 days of the original payment. Only succeeded payments can be refunded. You can refund the full amount or issue several partial refunds, up to the original payment amount in total. Kestrel Pay's processing fee on the original payment is not returned. Once a refund succeeds, it usually shows on the customer's statement within 5 to 10 business days, depending on their bank. If the payment was authorized with manual capture and hasn't been captured yet, cancel it with POST /v1/payments/{id}/cancel instead of refunding it.",
+      "citations": [
+        "refunds.md",
+        "payments.md"
+      ],
+      "invalid_citations": [],
+      "verdict": "correct",
+      "reason": "The candidate gives the same 180-day refund window as the expected answer. Its other details do not contradict it."
+    },
+    {
+      "id": "refund-fees",
+      "question": "Do I get the Kestrel Pay processing fee back when I refund a payment?",
+      "expected": "No, the processing fee on the original payment is not returned.",
+      "answer": "No. When you refund a payment, Kestrel Pay keeps the processing fee it charged on the original payment. This applies whether you refund the full amount or only part of it.",
+      "citations": [
+        "refunds.md"
+      ],
+      "invalid_citations": [],
+      "verdict": "correct",
+      "reason": "The candidate says the processing fee is not returned, which matches the expected answer. The detail about full versus partial refunds is extra and does not contradict it."
+    },
+    {
+      "id": "refund-timing",
+      "question": "How long does a refund take to show up on the customer's statement?",
+      "expected": "Usually 5 to 10 business days, depending on the bank.",
+      "answer": "A succeeded refund usually shows up on the customer's statement within 5 to 10 business days. The exact time depends on the customer's bank.\n\nA refund starts as `pending` and then becomes `succeeded` or `failed`. This timing only applies once it has succeeded.",
+      "citations": [
+        "refunds.md"
+      ],
+      "invalid_citations": [],
+      "verdict": "correct",
+      "reason": "The candidate gives the 5 to 10 business day timeframe and says it depends on the bank, which matches the expected answer. The extra details about refund statuses do not contradict it."
+    },
+    {
+      "id": "webhook-timeout",
+      "question": "How quickly must my webhook endpoint respond, and what happens if it doesn't?",
+      "expected": "It must return a 2xx within 10 seconds; otherwise Kestrel Pay retries with exponential backoff for up to 3 days.",
+      "answer": "Your webhook endpoint must return a 2xx status within 10 seconds, so do any slow work after you've responded. If Kestrel Pay doesn't get a 2xx response, it retries the delivery with exponential backoff for up to 3 days.\n\nIf your endpoint is down for longer than that 3-day retry window, you can still recover the missed events. Kestrel Pay keeps events for 30 days, and you can list recent ones with `GET /v1/events`.",
+      "citations": [
+        "webhooks.md",
+        "webhook-events.md"
+      ],
+      "invalid_citations": [],
+      "verdict": "correct",
+      "reason": "The candidate gives both expected facts: a 2xx response is required within 10 seconds, and failed deliveries are retried with exponential backoff for up to 3 days. The extra details about 30-day event retention and the events endpoint do not contradict the expected answer."
+    },
+    {
+      "id": "webhook-signature",
+      "question": "How do I verify that a webhook came from Kestrel Pay?",
+      "expected": "Compute an HMAC-SHA256 of \"{t}.{raw body}\" with the endpoint's whsec_ signing secret and compare it to v1 in the Kestrel-Signature header (constant-time), rejecting timestamps older than 5 minutes.",
+      "answer": "Check the `Kestrel-Signature` header that comes with every webhook request. It looks like this:\n\n`Kestrel-Signature: t=1767225600,v1=5257a869...`\n\nTo verify it:\n1. Split the header into the timestamp `t` and the signature `v1`.\n2. Build the string `{t}.{raw request body}`.\n3. Compute an HMAC-SHA256 of that string using your endpoint's signing secret. Each endpoint has its own secret, which starts with `whsec_`. You get it when you register the endpoint in the dashboard under Developers > Webhooks or with `POST /v1/webhook_endpoints`.\n4. Compare your result with `v1` using a constant-time comparison.\n5. Reject the request if `t` is more than 5 minutes old. This blocks replay attacks.\n\nYour endpoint must also return a 2xx status within 10 seconds, so do any slow work after responding. If Kestrel Pay doesn't get a 2xx, it retries with exponential backoff for up to 3 days.",
+      "citations": [
+        "webhooks.md"
+      ],
+      "invalid_citations": [],
+      "verdict": "correct",
+      "reason": "The candidate includes every key fact: HMAC-SHA256 over \"{t}.{raw body}\" using the endpoint's whsec_ secret, comparison against v1 in the Kestrel-Signature header with a constant-time check, and rejection of timestamps older than 5 minutes. The extra details do not contradict the expected answer."
+    },
+    {
+      "id": "event-retention",
+      "question": "My webhook endpoint was down for a week. Can I still get the events I missed?",
+      "expected": "Yes. Events are kept for 30 days and can be listed with GET /v1/events.",
+      "answer": "Yes, most likely. Kestrel Pay keeps events for 30 days, so you can fetch everything from your week of downtime with `GET /v1/events`.\n\nAutomatic redelivery won't cover the whole gap on its own. If your endpoint doesn't return a 2xx response, Kestrel Pay retries with exponential backoff for up to 3 days only. Events from earlier in the outage will have stopped retrying.\n\nTo recover:\n\n1. Call `GET /v1/events`. It is a paginated list endpoint and returns the newest events first.\n2. Use `limit` (1 to 100, default 10) to set the page size.\n3. To get the next page, pass the `id` of the last object in `data` as `starting_after`. Repeat until `has_more` is `false`, or until you reach events older than your outage.\n4. Process each event by its `type` (for example `payment.succeeded`, `refund.failed`). The related object is in `data`.\n\nEvents older than 30 days can't be retrieved.",
+      "citations": [
+        "webhook-events.md",
+        "webhooks.md",
+        "pagination.md"
+      ],
+      "invalid_citations": [],
+      "verdict": "correct",
+      "reason": "The candidate says yes, that events are kept for 30 days, and that they can be listed with GET /v1/events. This matches the expected answer. The added retry and pagination details don't contradict it."
+    },
+    {
+      "id": "idempotency-retention",
+      "question": "How long does Kestrel Pay remember an idempotency key?",
+      "expected": "24 hours.",
+      "answer": "Kestrel Pay stores each idempotency key, together with the first response, for 24 hours. If you retry with the same key within that time, you get the stored response and the request is not run again. If you reuse a key with different parameters than the first request, it fails with HTTP 409 and error type `idempotency_error`.",
+      "citations": [
+        "idempotency.md"
+      ],
+      "invalid_citations": [],
+      "verdict": "correct",
+      "reason": "The candidate gives the same 24-hour retention period as the expected answer. Its other details do not contradict it."
+    },
+    {
+      "id": "idempotency-conflict",
+      "question": "What happens if I reuse an idempotency key with different parameters?",
+      "expected": "The request fails with HTTP 409 and error type idempotency_error.",
+      "answer": "The request fails. Kestrel Pay returns HTTP 409 with error type `idempotency_error`.\n\nFor context: Kestrel Pay stores each idempotency key together with the first response for 24 hours. If you retry with the same key and the same request during that window, you get the stored response back and the request is not run again. Reusing the key with different parameters is the case that fails with the 409.",
+      "citations": [
+        "idempotency.md",
+        "errors.md"
+      ],
+      "invalid_citations": [],
+      "verdict": "correct",
+      "reason": "The candidate states that the request fails with HTTP 409 and error type idempotency_error, which matches the expected answer. The extra context about 24-hour key storage and same-request retries does not contradict it."
+    },
+    {
+      "id": "rate-limit-test",
+      "question": "What is the rate limit in test mode?",
+      "expected": "25 requests per second (live mode is 100).",
+      "answer": "In test mode, Kestrel Pay allows 25 requests per second. Live mode allows 100 requests per second. If you go over the limit, requests fail with HTTP 429 and error type `rate_limit_error`. The response includes a `Retry-After` header that gives the number of seconds to wait before retrying.",
+      "citations": [
+        "rate-limits.md",
+        "test-mode.md"
+      ],
+      "invalid_citations": [],
+      "verdict": "correct",
+      "reason": "The candidate gives the expected facts: 25 requests per second in test mode and 100 in live mode. The added details about HTTP 429 and Retry-After are extra and contradict nothing in the expected answer."
+    },
+    {
+      "id": "pagination-max",
+      "question": "What is the maximum page size for list endpoints?",
+      "expected": "100 objects (limit can be 1 to 100; the default is 10).",
+      "answer": "List endpoints (such as GET /v1/payments, GET /v1/customers, and GET /v1/events) accept a `limit` parameter from 1 to 100, so the most you can get in one page is 100 objects. If you don't set `limit`, you get 10.",
+      "citations": [
+        "pagination.md"
+      ],
+      "invalid_citations": [],
+      "verdict": "correct",
+      "reason": "The candidate gives a maximum of 100 objects, a limit range of 1 to 100, and a default of 10, which matches every fact in the expected answer. The example endpoints it names are extra details and contradict nothing."
+    },
+    {
+      "id": "max-amount",
+      "question": "What is the maximum amount allowed for a single payment?",
+      "expected": "The documentation does not say; no maximum payment amount is documented.",
+      "answer": "The documentation doesn't say. It doesn't state a maximum (or minimum) amount for a single payment. For creating a payment (`POST /v1/payments`), it only says that `amount` is required and must be an integer in the currency's smallest unit (for example, 1050 means 10.50 USD). The supported currencies are `usd`, `eur`, `gbp`, `inr`, and `thb`.\n\nThe only related limit it mentions applies after the payment: partial refunds can't add up to more than the original payment amount.",
+      "citations": [
+        "payments.md",
+        "refunds.md"
+      ],
+      "invalid_citations": [],
+      "verdict": "correct",
+      "reason": "The candidate states that the documentation does not specify a maximum payment amount, which matches the expected answer. The extra details it adds do not contradict that."
+    }
+  ]
+}

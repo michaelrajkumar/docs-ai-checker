@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docs-ai-checker"
+version = "0.1.0"
+description = "Test how well a folder of Markdown docs answers questions when used by an AI."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=2.19",
+    "PyYAML>=6.0",
+]
+
+[project.scripts]
+docs-ai-checker = "docs_ai_checker.cli:main"
+
+[tool.setuptools]
+packages = ["docs_ai_checker"]

@@ -1,0 +1,82 @@
+# Questions a new MkDocs user might ask, with answers checked against the
+# MkDocs documentation (mkdocs/mkdocs, commit 2862536, docs/ folder).
+
+- id: install
+  question: How do I install MkDocs?
+  expected: With pip, by running "pip install mkdocs".
+
+- id: serve-address
+  question: When I run mkdocs serve, what address does the site open on by default?
+  expected: http://127.0.0.1:8000 (the dev_addr default is 127.0.0.1:8000).
+
+- id: dev-addr-permanent
+  question: How can I make mkdocs serve always use a different address without typing it every time?
+  expected: Set dev_addr (format IP:PORT) in mkdocs.yml; otherwise you would pass --dev-addr on each run.
+
+- id: output-dir
+  question: Where does mkdocs build put the generated site, and how do I change that?
+  expected: In a directory named "site" by default; change it with the site_dir setting.
+
+- id: gh-deploy
+  question: How do I publish my docs to GitHub Pages, and which branch does it push to?
+  expected: Run "mkdocs gh-deploy"; by default it commits to the gh-pages branch (remote_branch) of the origin remote.
+
+- id: custom-domain
+  question: How do I use a custom domain with GitHub Pages so it survives redeploys?
+  expected: Put a CNAME file containing the bare domain or subdomain on a single line in the root of docs_dir, so MkDocs includes it on every gh-deploy.
+
+- id: builtin-themes
+  question: Which themes come built into MkDocs?
+  expected: Two, "mkdocs" and "readthedocs".
+
+- id: extra-css
+  question: How do I add my own CSS file to the site?
+  expected: List it under extra_css in mkdocs.yml, with paths relative to docs_dir (e.g. css/extra.css).
+
+- id: index-vs-readme
+  question: A folder has both index.md and README.md. Which one becomes the page?
+  expected: index.md is used and README.md is ignored.
+
+- id: exclude-docs
+  question: How do I stop some files in my docs folder from being included in the built site?
+  expected: Use the exclude_docs setting with .gitignore-style patterns.
+
+- id: drafts
+  question: How can I have draft pages that show during mkdocs serve but are left out of the build?
+  expected: List them with the draft_docs setting (new in 1.6); drafts appear in serve with a DRAFT mark but are not built.
+
+- id: strict
+  question: How do I make the build fail when there are warnings?
+  expected: Set strict to true in mkdocs.yml, or pass the --strict flag.
+
+- id: env-vars
+  question: Can I take a config value from an environment variable?
+  expected: 'Yes, with the !ENV tag, e.g. "site_name: !ENV SITE_NAME"; an undefined variable gives null unless a default is given as the last item of a list.'
+
+- id: file-system
+  question: What do I need to change so the built site works when opened straight from the file system?
+  expected: Set use_directory_urls to false, and disable the search plugin (e.g. plugins set to an empty list) or use a search plugin designed for file:// URLs.
+
+- id: directory-urls
+  question: With default settings, what URL does the page api-guide.md get?
+  expected: /api-guide/ (use_directory_urls is true by default, so it is built as api-guide/index.html).
+
+- id: search-engine
+  question: What powers the built-in search?
+  expected: The default search plugin, which uses lunr.js.
+
+- id: custom-dir
+  question: How do I override templates of the theme I'm using without forking it?
+  expected: Set theme.custom_dir to a directory of your own files that override the theme's.
+
+- id: locale
+  question: How do I change the language of the theme's interface text?
+  expected: Set the theme's locale option in mkdocs.yml, e.g. locale fr.
+
+- id: draft-version
+  question: In which version did draft_docs arrive, and what changed for exclude_docs?
+  expected: Version 1.6; from then on exclude_docs no longer gives the drafts behaviour (files available in serve but not build), which moved to draft_docs.
+
+- id: password
+  question: How do I password-protect my MkDocs site?
+  expected: The documentation does not cover password protection.

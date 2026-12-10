@@ -1,0 +1,82 @@
+# Sample questions for the Kestrel Pay docs in sample/docs.
+# Each entry needs `question` and `expected`. `id` is optional (defaults to the position).
+
+- id: base-url
+  question: What is the base URL of the Kestrel Pay API?
+  expected: https://api.kestrelpay.example/v1 (HTTPS only, TLS 1.2 or later).
+
+- id: auth-header
+  question: How do I send my API key with a request?
+  expected: 'As a bearer token in the Authorization header, e.g. "Authorization: Bearer kp_test_...".'
+
+- id: event-types
+  question: Which webhook event types can I receive?
+  expected: payment.succeeded, payment.failed, payment.requires_action, refund.succeeded, refund.failed, customer.created and customer.deleted.
+
+- id: publishable-key
+  question: Can I use a publishable key to create a payment from my server?
+  expected: No. Publishable keys (pk_live_/pk_test_) are client-side only, for tokenizing card details; server-side requests use a secret key.
+
+- id: key-roll
+  question: After I roll a secret key, how long does the old key keep working?
+  expected: 24 hours.
+
+- id: amount-format
+  question: How do I charge 10.50 USD?
+  expected: Send amount 1050 (an integer in the smallest currency unit, cents) with currency "usd".
+
+- id: currencies
+  question: Which currencies does Kestrel Pay support?
+  expected: usd, eur, gbp, inr and thb.
+
+- id: capture-window
+  question: With manual capture, how long do I have to capture a payment, and what happens if I miss it?
+  expected: 7 days; after that the authorization expires and the payment is canceled automatically.
+
+- id: cancel-vs-refund
+  question: A payment was already captured. Can I cancel it?
+  expected: No. Cancel only works before capture; for a captured payment you create a refund instead.
+
+- id: refund-window
+  question: How long after a payment can I still refund it?
+  expected: Up to 180 days after the original payment.
+
+- id: refund-fees
+  question: Do I get the Kestrel Pay processing fee back when I refund a payment?
+  expected: No, the processing fee on the original payment is not returned.
+
+- id: refund-timing
+  question: How long does a refund take to show up on the customer's statement?
+  expected: Usually 5 to 10 business days, depending on the bank.
+
+- id: webhook-timeout
+  question: How quickly must my webhook endpoint respond, and what happens if it doesn't?
+  expected: It must return a 2xx within 10 seconds; otherwise Kestrel Pay retries with exponential backoff for up to 3 days.
+
+- id: webhook-signature
+  question: How do I verify that a webhook came from Kestrel Pay?
+  expected: Compute an HMAC-SHA256 of "{t}.{raw body}" with the endpoint's whsec_ signing secret and compare it to v1 in the Kestrel-Signature header (constant-time), rejecting timestamps older than 5 minutes.
+
+- id: event-retention
+  question: My webhook endpoint was down for a week. Can I still get the events I missed?
+  expected: Yes. Events are kept for 30 days and can be listed with GET /v1/events.
+
+- id: idempotency-retention
+  question: How long does Kestrel Pay remember an idempotency key?
+  expected: 24 hours.
+
+- id: idempotency-conflict
+  question: What happens if I reuse an idempotency key with different parameters?
+  expected: The request fails with HTTP 409 and error type idempotency_error.
+
+- id: rate-limit-test
+  question: What is the rate limit in test mode?
+  expected: 25 requests per second (live mode is 100).
+
+- id: pagination-max
+  question: What is the maximum page size for list endpoints?
+  expected: 100 objects (limit can be 1 to 100; the default is 10).
+
+- id: max-amount
+  question: What is the maximum amount allowed for a single payment?
+  expected: The documentation does not say; no maximum payment amount is documented.

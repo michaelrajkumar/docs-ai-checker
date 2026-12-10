@@ -1,0 +1,363 @@
+[PASS] install. How do I install MkDocs?
+    expected:  With pip, by running "pip install mkdocs".
+    opened:    user-guide/installation.md
+    answer:    To install MkDocs:
+               1. **Check the requirements.** MkDocs needs a recent version of Python and the Python package manager, pip. You can check whether you already have them:
+               - `python --version`
+               - `pip --version`
+               2. **Install Python (if needed).** Use your package manager of choice, or download an installer for your system from python.org and run it. On Windows, check the box to add Python to your PATH if the installer offers it. This option is normally off by default.
+               3. **Install or upgrade pip (if needed).** Recent versions of Python usually include pip by default. You may need to upgrade it with `pip install --upgrade pip`. If you need to install pip for the first time, download get-pip.py and run `python get-pip.py`.
+               4. **Install MkDocs.** Run `pip install mkdocs`.
+               5. **Verify the installation.** Run `mkdocs --version`. You should see output like `mkdocs, version 1.2.0 from ... (Python 3.8)`.
+               **Windows tip:** If the commands don't work out of the box, put `python -m` in front of them, for example `python -m pip install mkdocs` and `python -m mkdocs`. For a more permanent fix, add your Python installation's `Scripts` directory to your `PATH`. One way is to run the `win_add2path.py` script, found in the `Tools\Scripts` folder of your Python installation directory.
+               **Optional manpages:** To install manpages, run `pip install click-man` and then `click-man --target path/to/man/pages mkdocs`.
+    citations: user-guide/installation.md
+    grader:    The candidate gives `pip install mkdocs` as the install step, which matches the expected answer. The extra details on prerequisites, verification and Windows tips don't contradict it.
+
+[PASS] serve-address. When I run mkdocs serve, what address does the site open on by default?
+    expected:  http://127.0.0.1:8000 (the dev_addr default is 127.0.0.1:8000).
+    opened:    user-guide/configuration.md
+    answer:    By default, `mkdocs serve` uses the address `127.0.0.1:8000`, so the site opens at http://127.0.0.1:8000/. This comes from the `dev_addr` setting.
+               To use a different address, set `dev_addr` in `mkdocs.yml` in the `IP:PORT` format, or pass the `--dev-addr` option on the command line.
+               If you've set `site_url` with a subdirectory path (e.g. `https://example.com/foo/`), the server is mounted under that path. In that case pages are served from addresses like `http://127.0.0.1:8000/foo/some/page/`.
+    citations: user-guide/configuration.md
+    grader:    The candidate gives the expected default address, http://127.0.0.1:8000, and ties it to the dev_addr setting. Its extra details about overriding the address and site_url subpaths do not contradict the expected answer.
+
+[PASS] dev-addr-permanent. How can I make mkdocs serve always use a different address without typing it every time?
+    expected:  Set dev_addr (format IP:PORT) in mkdocs.yml; otherwise you would pass --dev-addr on each run.
+    opened:    user-guide/configuration.md
+    answer:    Set the `dev_addr` option in your `mkdocs.yml`. It sets the address `mkdocs serve` uses, so you don't have to pass the `--dev-addr` option each time you run the command.
+               The value must be in `IP:PORT` format. For example:
+               ```yaml
+               dev_addr: '127.0.0.1:8001'
+               ```
+               The default is `'127.0.0.1:8000'`.
+               The `site_url` setting also affects `mkdocs serve`. If it includes a path, the server mounts the site onto that path. For example, with `site_url: https://example.com/foo/`, the page `some/page.md` is served from `http://127.0.0.1:8000/foo/some/page/`.
+    citations: user-guide/configuration.md
+    grader:    The candidate says to set dev_addr in mkdocs.yml using the IP:PORT format, and notes that this avoids passing --dev-addr on each run. That matches the expected answer; the other details it adds do not contradict it.
+
+[PASS] output-dir. Where does mkdocs build put the generated site, and how do I change that?
+    expected:  In a directory named "site" by default; change it with the site_dir setting.
+    opened:    user-guide/configuration.md
+    answer:    By default, `mkdocs build` writes the generated HTML and other output files to a directory named `site`. That is the default value of the `site_dir` setting.
+               To change it, set `site_dir` in your `mkdocs.yml`. For example:
+               ```yaml
+               site_dir: my_output
+               ```
+               The value can be either of two kinds:
+               - **A relative path.** It is resolved relative to the directory that contains your configuration file, not the directory you run the command from.
+               - **An absolute path** from the root of your file system.
+               If you use source control, the docs recommend not committing the build output. With git, for example, you would add `site/` (or your custom directory name) to `.gitignore`.
+    citations: user-guide/configuration.md
+    grader:    The candidate says the default output directory is "site" and that you change it with the site_dir setting, which matches the expected answer. The additional details about path resolution and .gitignore don't contradict anything in the expected answer.
+
+[PASS] gh-deploy. How do I publish my docs to GitHub Pages, and which branch does it push to?
+    expected:  Run "mkdocs gh-deploy"; by default it commits to the gh-pages branch (remote_branch) of the origin remote.
+    opened:    user-guide/deploying-your-docs.md
+    answer:    How you publish depends on which type of GitHub Pages site you have.
+               **Project Pages (the simpler case)**
+               1. Check out the main working branch of your repository (usually `master`).
+               2. Run `mkdocs gh-deploy`.
+               3. MkDocs builds your docs and uses the ghp-import tool to commit them to the `gh-pages` branch, which is the default. It then pushes that branch to GitHub.
+               4. Run `mkdocs gh-deploy --help` to see all available options.
+               **User and Organization Pages**
+               These sites deploy to the `master` branch of a separate repository named after your GitHub account (e.g. `orgname.github.io`), so you need local copies of both repositories.
+               1. Change into the pages repository.
+               2. Point to your project's config file and tell the command to commit to `master`:
+               `cd ../orgname.github.io/`
+               `mkdocs gh-deploy --config-file ../my-project/mkdocs.yml --remote-branch master`
+               3. You can also change the default branch with the `remote_branch` configuration setting.
+               4. Make sure you change directories first. Otherwise it will commit to the `master` branch of your project, which you probably don't want.
+               **Things to be aware of**
+               - You can't review the built site before it's pushed, so check your changes first with `mkdocs build` or `mkdocs serve`.
+               - Never edit files in the pages branch by hand. They will be overwritten the next time you deploy.
+               - Any untracked files or uncommitted work in your local repository will be included in the deployed pages.
+               **Custom domain**
+               Add a `CNAME` file to the root of your `docs_dir`. It should contain a single bare domain or subdomain on one line. If GitHub's web interface created the file in your pages branch, copy it into `docs_dir` so it isn't removed on the next deploy.
+    citations: user-guide/deploying-your-docs.md
+    grader:    The candidate says to run `mkdocs gh-deploy` and that by default it commits to the gh-pages branch, which it then pushes to GitHub. It also mentions the remote_branch setting. It does not explicitly name the origin remote, but nothing it says contradicts the expected answer, and the extra detail is fine.
+
+[PASS] custom-domain. How do I use a custom domain with GitHub Pages so it survives redeploys?
+    expected:  Put a CNAME file containing the bare domain or subdomain on a single line in the root of docs_dir, so MkDocs includes it on every gh-deploy.
+    opened:    user-guide/deploying-your-docs.md
+    answer:    Besides following GitHub's own custom-domain steps, you need to put a `CNAME` file in the root of your `docs_dir`. That is what keeps the domain in place when you redeploy.
+               1. **Create the `CNAME` file.** It must contain one bare domain or subdomain on a single line, for example `docs.example.com`. You can create it yourself or set the domain in GitHub's web interface (Settings / Custom Domain).
+               2. **If you used GitHub's web interface, copy the file into your `docs_dir`.** GitHub saves its `CNAME` file only to the root of your "pages" branch. The next `gh-deploy` will remove it from there unless a copy is also in your `docs_dir`.
+               3. **Run `mkdocs gh-deploy` as usual.** When the `CNAME` file is in your `docs_dir`, MkDocs includes it in the built site and pushes it to the "pages" branch on every deploy.
+               Don't edit files in the pages branch by hand when using `gh-deploy`. Those edits are lost the next time you run the command, which is why the `CNAME` file belongs in `docs_dir`.
+               Two related notes:
+               - On GitHub Pages, the `404.html` page MkDocs builds is used automatically only when the site is on a custom domain.
+               - If the domain still doesn't work, see GitHub's guide on troubleshooting custom domains.
+    citations: user-guide/deploying-your-docs.md
+    grader:    The candidate says to put a CNAME file in the root of docs_dir, containing the bare domain or subdomain on a single line. It also says MkDocs includes the file on every gh-deploy, which covers all the facts in the expected answer.
+
+[PASS] builtin-themes. Which themes come built into MkDocs?
+    expected:  Two, "mkdocs" and "readthedocs".
+    opened:    user-guide/choosing-your-theme.md
+    answer:    MkDocs ships with two built-in themes:
+               1. **mkdocs**: This is the default theme. It was built as a custom Bootstrap theme and supports almost every feature of MkDocs. It has options such as light, dark or auto color modes, highlight.js styles, keyboard shortcuts, Google Analytics and navigation depth (default 2).
+               2. **readthedocs**: This is a clone of the default theme used by the Read the Docs service. It has the same restricted feature set as its parent theme, and like that theme it supports only two levels of navigation. Its options include `include_homepage_in_sidebar`, `prev_next_buttons_location`, `collapse_navigation`, `titles_only`, `sticky_navigation` and `logo`.
+               To pick one, set the `theme` option in `mkdocs.yml`, for example:
+               ```yaml
+               theme:
+               name: readthedocs
+               ```
+               Many third-party themes are also available. You can find them on the community wiki and in the ranked catalog. Be aware that installing one means installing a Python package and running its code, with no sandboxing.
+    citations: user-guide/choosing-your-theme.md
+    grader:    The candidate says MkDocs has two built-in themes, "mkdocs" and "readthedocs", which matches the expected answer. The extra details it adds do not contradict that.
+
+[PASS] extra-css. How do I add my own CSS file to the site?
+    expected:  List it under extra_css in mkdocs.yml, with paths relative to docs_dir (e.g. css/extra.css).
+    opened:    user-guide/customizing-your-theme.md
+    answer:    For simple style tweaks, use the `extra_css` configuration option:
+               1. Create a CSS file (for example, `style.css`) inside your documentation directory (`docs_dir`), next to your Markdown files. For example, to make headers red:
+               ```css
+               h1 {
+               color: red;
+               }
+               ```
+               2. Add the file to `mkdocs.yml`:
+               ```yaml
+               extra_css:
+               - style.css
+               ```
+               3. Run `mkdocs serve` to see the change. If it's already running, the change is picked up automatically and the documentation updates.
+               Note that extra CSS and JavaScript files are added to the generated HTML after the page content.
+               For more complex customizations, use the theme's `custom_dir`:
+               1. Put the CSS file in a custom theme directory (for example, `custom_theme/`).
+               2. Point to that directory in `mkdocs.yml` with `theme: custom_dir: custom_theme/`.
+               3. Add a link to the file from a template. Files in `custom_dir` become available but aren't automatically included in the pages. You can do this by overriding a template block in a `main.html` that extends `base.html`. To keep the parent theme's existing stylesheets, call `{{ super() }}` inside the block. The `styles` block is the one that holds the stylesheet link tags.
+    citations: user-guide/customizing-your-theme.md
+    grader:    The candidate says to list the file under extra_css in mkdocs.yml and to put it inside docs_dir, so the path is relative to docs_dir. This matches the expected answer. Its extra details about custom_dir do not contradict it.
+
+[PASS] index-vs-readme. A folder has both index.md and README.md. Which one becomes the page?
+    expected:  index.md is used and README.md is ignored.
+    opened:    user-guide/writing-your-docs.md
+    answer:    The `index.md` file becomes the page. If a directory contains both `index.md` and `README.md`, MkDocs uses `index.md` and ignores `README.md`. The page is rendered as `index.html` so web servers treat it as the directory's index file.
+               `README.md` is only used when there is no `index.md`. It's allowed so that repository hosting sites can show it when people browse your source code. In that case MkDocs also renames it to `index.html` when building the site.
+    citations: user-guide/writing-your-docs.md
+    grader:    The candidate says index.md is used and README.md is ignored, which matches the expected answer. The other details it adds do not contradict it.
+
+[PASS] exclude-docs. How do I stop some files in my docs folder from being included in the built site?
+    expected:  Use the exclude_docs setting with .gitignore-style patterns.
+    opened:    user-guide/configuration.md
+    answer:    Use the `exclude_docs` setting (new in MkDocs 1.5) in your `mkdocs.yml`. It defines patterns of files under your `docs_dir` that should not be picked up into the built site. The patterns follow the .gitignore pattern format. For example:
+               ```yaml
+               exclude_docs: |
+               # A file with this name anywhere.
+               api-config.json
+               # Top-level "docs/requirements.txt".
+               /requirements.txt
+               # Any file with this extension anywhere.
+               *.py
+               # But keep this particular file.
+               !/foo/example.py
+               ```
+               A few things to know:
+               - **Built-in defaults:** Dot-files and dot-directories (`.*`) and the top-level `/templates/` directory are always excluded. You can opt specific ones back in with a negated pattern, such as `!.assets`. To fully start from scratch, put negated versions of these default entries first.
+               - **Navigation:** Excluding a file also implies `not_in_nav`, and `exclude_docs` takes precedence over it.
+               - **`mkdocs serve`:** Since version 1.6, `exclude_docs` no longer acts as a "drafts" feature during `mkdocs serve`.
+               If you want files that appear when you preview with `mkdocs serve` but are left out of the build, use `draft_docs` instead (new in 1.6). It uses the same pattern format. Draft files are shown with a "DRAFT" mark during `serve` and are not included in `build`. Running `mkdocs serve --clean` makes `serve` behave like `build`.
+               If you want a file kept in the site but left out of the navigation, use `not_in_nav` instead.
+    citations: user-guide/configuration.md
+    grader:    The candidate names the exclude_docs setting and says its patterns follow the .gitignore format, which covers both facts in the expected answer. The extra details do not contradict it.
+
+[PASS] drafts. How can I have draft pages that show during mkdocs serve but are left out of the build?
+    expected:  List them with the draft_docs setting (new in 1.6); drafts appear in serve with a DRAFT mark but are not built.
+    opened:    user-guide/configuration.md
+    answer:    Use the `draft_docs` config option (new in MkDocs 1.6). It takes patterns of files under `docs_dir`, in .gitignore pattern format, that are treated as drafts. Draft files are available during `mkdocs serve` and are shown with a "DRAFT" mark, but they are not included in the build.
+               Example in `mkdocs.yml`:
+               ```yaml
+               draft_docs: |
+               # A "drafts" directory anywhere.
+               drafts/
+               # A Markdown file ending in _unpublished.md anywhere.
+               *_unpublished.md
+               # But keep this particular file.
+               !/foo_unpublished.md
+               ```
+               A few related points:
+               - If you want `serve` to behave exactly like `build` and leave the drafts out, run `mkdocs serve --clean`.
+               - Don't use `exclude_docs` for this. Since version 1.6 it no longer provides this draft behavior during `mkdocs serve`. If you previously relied on `exclude_docs` for drafts, replace it with `draft_docs`.
+    citations: user-guide/configuration.md
+    grader:    The candidate gives all the expected facts: the draft_docs setting, that it is new in 1.6, that drafts show in serve with a DRAFT mark, and that they are left out of the build. It contradicts none of them, and the extra details are acceptable.
+
+[PASS] strict. How do I make the build fail when there are warnings?
+    expected:  Set strict to true in mkdocs.yml, or pass the --strict flag.
+    opened:    user-guide/configuration.md
+    answer:    Use the `strict` setting. In `mkdocs.yml`, set:
+               ```yaml
+               strict: true
+               ```
+               With `strict: true`, processing halts when a warning is raised. With `false` (the default), MkDocs prints the warning and keeps going.
+               You can also pass the `--strict` command line flag instead, for example `mkdocs build --strict`.
+               In strict mode, anything logged at the `warn` level becomes an error. That includes:
+               - **Link validation warnings:** you can choose which link checks warn using the `validation` settings. For maximum strictness the docs recommend:
+               ```yaml
+               validation:
+               omitted_files: warn
+               absolute_links: warn
+               unrecognized_links: warn
+               anchors: warn
+               ```
+               - **Warnings from your own hooks:** these are also fatal in strict mode.
+               - **A failed `node` call for the search plugin's `prebuild_index`:** this normally only warns, but raises an error under `--strict`.
+    citations: user-guide/configuration.md
+    grader:    The candidate gives both facts in the expected answer: set strict: true in mkdocs.yml, or pass the --strict flag. Its extra details do not contradict the expected answer.
+
+[PASS] env-vars. Can I take a config value from an environment variable?
+    expected:  Yes, with the !ENV tag, e.g. "site_name: !ENV SITE_NAME"; an undefined variable gives null unless a default is given as the last item of a list.
+    opened:    user-guide/configuration.md
+    answer:    Yes. Use the `!ENV` tag to set any config option from an environment variable instead of writing the value directly. For example, to take `site_name` from the variable `SITE_NAME`:
+               ```yaml
+               site_name: !ENV SITE_NAME
+               ```
+               There are a few things to know about how it behaves:
+               - **Missing variable:** if the variable isn't defined, the setting becomes `null` (`None` in Python).
+               - **Default value:** put a fallback as the last item in a list, e.g. `site_name: !ENV [SITE_NAME, 'My default site name']`.
+               - **Multiple variables:** you can list several, e.g. `!ENV [SITE_NAME, OTHER_NAME, 'My default site name']`. The last item is the default, not another variable name.
+               - **Types:** simple values (string, bool, integer, float, datestamp, null) are converted to the right type, as if written in the YAML file. Lists and key/value pairs can't be put in a single environment variable.
+               A common use is turning a plugin on or off through its `enabled` option (new in MkDocs 1.6):
+               ```yaml
+               plugins:
+               - search
+               - code-validator:
+               enabled: !ENV [LINT, false]
+               ```
+               The docs point to the pyyaml_env_tag project for more details.
+    citations: user-guide/configuration.md
+    grader:    The candidate covers every fact in the expected answer: it uses the !ENV tag with the site_name: !ENV SITE_NAME example. It says an undefined variable gives null and that a default goes as the last item of a list. The extra details do not contradict anything in the expected answer.
+
+[PASS] file-system. What do I need to change so the built site works when opened straight from the file system?
+    expected:  Set use_directory_urls to false, and disable the search plugin (e.g. plugins set to an empty list) or use a search plugin designed for file:// URLs.
+    opened:    user-guide/deploying-your-docs.md
+    answer:    To build a site that works when opened from the file system (the `file://` scheme), change these settings in your config:
+               1. **`site_url`**: set it to an empty string. This tells MkDocs to build the site so it works with `file://`.
+               ```yaml
+               site_url: ""
+               ```
+               2. **`use_directory_urls`**: set it to `false`. Otherwise internal links between pages won't work properly.
+               ```yaml
+               use_directory_urls: false
+               ```
+               3. **Search**: either turn off the search plugin or use a third-party search plugin designed for `file://`. To turn off all plugins, use an empty list:
+               ```yaml
+               plugins: []
+               ```
+               If you want to keep other plugins, just leave `search` out of the list.
+               Two other things to watch:
+               - **Links**: all internal links in your docs must use relative URLs. Each reader's files will likely be in a different location on their device.
+               - **Theme**: if the docs may be read offline, pick a theme that includes all its support files directly. Many themes load files from CDNs, which needs an Internet connection.
+               Then run `mkdocs build`. Distribute the contents of the output directory, which is set by `site_dir` and defaults to `site`.
+               Because of security settings in modern browsers, some features may still behave differently or not work at all when opened this way.
+    citations: user-guide/deploying-your-docs.md
+    grader:    The candidate says to set use_directory_urls to false, which matches the expected answer. It also says to disable the search plugin (plugins: []) or use a search plugin designed for file:// URLs. The site_url setting and the other advice are extra details that don't contradict the expected answer.
+
+[PASS] directory-urls. With default settings, what URL does the page api-guide.md get?
+    expected:  /api-guide/ (use_directory_urls is true by default, so it is built as api-guide/index.html).
+    opened:    user-guide/configuration.md
+    answer:    `use_directory_urls` defaults to `true`, so `api-guide.md` is built as `/api-guide/index.html` and its URL is `/api-guide/`.
+               If you set `use_directory_urls: false`, it would instead become `api-guide.html` with the URL `/api-guide.html`.
+    citations: user-guide/configuration.md
+    grader:    The candidate gives the URL /api-guide/ and says use_directory_urls defaults to true, building the page as api-guide/index.html. This matches the expected answer, and the extra detail about setting the option to false contradicts nothing.
+
+[PASS] search-engine. What powers the built-in search?
+    expected:  The default search plugin, which uses lunr.js.
+    opened:    user-guide/configuration.md
+    answer:    MkDocs' built-in search is a plugin that is enabled by default, and it uses lunr.js as its search engine.
+               You can adjust it with these options:
+               - **separator**: a regex for word separators. The default is `'[\s\-]+'`.
+               - **min_search_length**: the shortest query that gets searched. The default is 3.
+               - **lang**: the languages for the index. These come from Lunr Languages, and the default is `theme.locale` if set, otherwise `[en]`.
+               - **prebuild_index**: builds the index ahead of time. It needs Node.js and is off by default.
+               - **indexing**: what gets indexed, either `full`, `sections` or `titles`. The default is `full`.
+               If you define your own `plugins` list, you have to add `search` back to it yourself, because the defaults are ignored.
+    citations: user-guide/configuration.md
+    grader:    The candidate says the built-in search is a plugin enabled by default and that it uses lunr.js, which matches the expected answer. The extra configuration details do not contradict it.
+
+[PASS] custom-dir. How do I override templates of the theme I'm using without forking it?
+    expected:  Set theme.custom_dir to a directory of your own files that override the theme's.
+    opened:    user-guide/customizing-your-theme.md
+    answer:    Use the `theme.custom_dir` setting. You don't need to fork the theme or build a new one.
+               **1. Create an override directory** next to your `docs_dir`, for example `mkdir custom_theme`.
+               **2. Point `mkdocs.yml` at it** and keep `theme.name` set to the installed theme you are customizing:
+               ```yaml
+               theme:
+               name: mkdocs
+               custom_dir: custom_theme/
+               ```
+               This only works if `theme.name` is a known installed theme. If `name` is `null` or not defined, there is no parent theme to override, and `custom_dir` must contain a complete standalone theme.
+               **3. Add replacement files using the parent theme's file names.**
+               - A file in `custom_dir` with the same name as a parent-theme file replaces it. For example, add `custom_theme/404.html` to replace the 404 page, or `custom_theme/img/favicon.ico` to replace the favicon.
+               - Any additional files are added to the theme.
+               - The directory structure should mirror the parent theme's.
+               - Parent-theme files you don't override are still used.
+               **4. To change only parts of a template, override blocks instead of whole files.**
+               - Create `main.html` in `custom_dir`, have it extend `base.html`, and define replacement blocks:
+               ```django
+               {% extends "base.html" %}
+               {% block htmltitle %}
+               <title>Custom title goes here</title>
+               {% endblock %}
+               ```
+               - You can redefine any blocks that exist in the parent theme.
+               - The MkDocs and ReadTheDocs themes provide these blocks: `site_meta`, `htmltitle`, `styles`, `libs`, `scripts`, `analytics`, `extrahead`, `site_name`, `site_nav`, `search_button`, `next_prev`, `repo`, `content` and `footer`.
+               **5. To add to a block rather than replace it, call `{{ super() }}`.** This keeps the parent's content. For example, to add a JavaScript library you copied into `custom_theme/js/`:
+               ```django
+               {% extends "base.html" %}
+               {% block libs %}
+               {{ super() }}
+               <script src="{{ base_url }}/js/somelib.js"></script>
+               {% endblock %}
+               ```
+               Without `super()`, the new `libs` block would remove the parent's library links.
+               If you only need small CSS or JavaScript tweaks, you can skip all of this. Put the files in your docs directory and list them under `extra_css` or `extra_javascript` in `mkdocs.yml`.
+    citations: user-guide/customizing-your-theme.md
+    grader:    The candidate says to set theme.custom_dir to a directory of your own files that override the theme's. That matches the expected answer, and the extra details do not contradict it.
+
+[PASS] locale. How do I change the language of the theme's interface text?
+    expected:  Set the theme's locale option in mkdocs.yml, e.g. locale fr.
+    opened:    user-guide/localizing-your-theme.md
+    answer:    To show your theme's interface text in another language:
+               1. **Install i18n support.** Your theme must support localization, and you need to install MkDocs with the i18n extra:
+               `pip install 'mkdocs[i18n]'`
+               2. **Set the locale.** In `mkdocs.yml`, set the `locale` parameter under the `theme` option to your language's code. For example, to build the `mkdocs` theme in French:
+               ```yaml
+               theme:
+               name: mkdocs
+               locale: fr
+               ```
+               **Choosing the code:** A locale is usually the 2-letter ISO-639-1 abbreviation for the language, such as `fr` or `en`. It can also include a territory code, separated by an underscore, such as `en_AU`, `en_GB` or `en_US`.
+               **Things to be aware of:**
+               - Check your theme's documentation to see which locales it supports. If you choose an unsupported locale, MkDocs falls back to the theme's default locale.
+               - This only translates the theme's own text, such as "next" and "previous" links. It does not translate your documentation content. For multilingual documentation, you also need a third-party internationalization/localization plugin.
+               - If your language hasn't been translated yet, you can contribute a translation using the Translation Guide.
+    citations: user-guide/localizing-your-theme.md
+    grader:    The candidate says to set the `locale` option under `theme` in mkdocs.yml and gives `fr` as the example, which matches the expected answer. The extra details it adds do not contradict it.
+
+[PASS] draft-version. In which version did draft_docs arrive, and what changed for exclude_docs?
+    expected:  Version 1.6; from then on exclude_docs no longer gives the drafts behaviour (files available in serve but not build), which moved to draft_docs.
+    opened:    about/release-notes.md
+    answer:    `draft_docs` arrived in MkDocs 1.6.0, released 2024-04-20.
+               In that release, `exclude_docs` was split into two separate concepts:
+               - **`exclude_docs` (from 1.6):** it no longer behaves differently under `mkdocs serve`. It always completely excludes the listed documents from the site.
+               - **Before 1.6 (introduced in 1.5.0):** excluded Markdown pages could still be previewed in `mkdocs serve`, shown with a "DRAFT" marker on top. They were left out only by `mkdocs build` and `gh-deploy`.
+               - **Migration:** to keep that drafts behavior, switch to the new `draft_docs` config key.
+               A related 1.6 change lowered the warning level when a "draft" page links to a file that doesn't exist.
+    citations: about/release-notes.md
+    grader:    The candidate gives version 1.6. It says exclude_docs no longer keeps the serve-only drafts behaviour, which moved to draft_docs. Both facts match the expected answer, and the extra details do not contradict it.
+
+[PASS] password. How do I password-protect my MkDocs site?
+    expected:  The documentation does not cover password protection.
+    opened:    user-guide/deploying-your-docs.md
+    answer:    The documentation provided doesn't cover password-protecting an MkDocs site. It has no section on authentication, access control or restricting who can view the docs.
+               It only explains where you can publish a built site:
+               - **GitHub Pages**, using `mkdocs gh-deploy`
+               - **Read the Docs**
+               - **Any other host that serves static files**: you copy the contents of the `site_dir` folder (default `site`) to the server, for example with `scp`
+               - **Local files**, opened in a browser with `file://`
+               For the "other providers" option, the guide tells you to check your host's own documentation for specifics. Any password protection would therefore have to come from your hosting provider or web server, and these docs don't describe how to set it up.
+    citations: user-guide/deploying-your-docs.md
+    grader:    The candidate says the documentation does not cover password protection, which matches the expected answer. The extra deployment details it adds contradict nothing in the expected answer.
+
+Accuracy: 100.0%  (20 correct, 0 wrong, 0 errors, 20 questions, mode index, model claude-opus-5-5)

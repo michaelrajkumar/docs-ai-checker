@@ -1,0 +1,123 @@
+{
+  "pages": [
+    {
+      "file": "authentication.md",
+      "title": "Authentication",
+      "issues": []
+    },
+    {
+      "file": "customers.md",
+      "title": "Customers",
+      "issues": []
+    },
+    {
+      "file": "errors.md",
+      "title": "Errors",
+      "issues": []
+    },
+    {
+      "file": "idempotency.md",
+      "title": "Idempotent requests",
+      "issues": [
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'above': \"described above, the request fails with HTTP 409 and error type `idempotency_error`.\". Link to or name the section instead.",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "file": "overview.md",
+      "title": "Kestrel Pay API overview",
+      "issues": []
+    },
+    {
+      "file": "pagination.md",
+      "title": "Pagination",
+      "issues": [
+        {
+          "rule": "description",
+          "message": "No short description ('description' in front matter)."
+        }
+      ]
+    },
+    {
+      "file": "payments.md",
+      "title": "Payments",
+      "issues": []
+    },
+    {
+      "file": "rate-limits.md",
+      "title": "Rate limits",
+      "issues": []
+    },
+    {
+      "file": "refunds.md",
+      "title": "Refunds",
+      "issues": []
+    },
+    {
+      "file": "test-mode.md",
+      "title": "Test mode",
+      "issues": [
+        {
+          "rule": "self_contained",
+          "message": "The page opens with \"As mentioned in the previous section, you use the other key here\" and relies on a section it does not link to."
+        },
+        {
+          "rule": "self_contained",
+          "message": "\"The other key\" is never named or explained, so the reader cannot tell which key (for example, a test secret key and its prefix) switches requests into test mode."
+        },
+        {
+          "rule": "self_contained",
+          "message": "The page says test mode has a lower rate limit than live mode but never gives the limit or links to where it is documented."
+        }
+      ]
+    },
+    {
+      "file": "versioning.md",
+      "title": "API versioning",
+      "issues": []
+    },
+    {
+      "file": "webhook-events.md",
+      "title": "Webhooks",
+      "issues": [
+        {
+          "rule": "unique_title",
+          "message": "Title 'Webhooks' is also used by: webhooks.md."
+        }
+      ]
+    },
+    {
+      "file": "webhooks.md",
+      "title": "Webhooks",
+      "issues": [
+        {
+          "rule": "unique_title",
+          "message": "Title 'Webhooks' is also used by: webhook-events.md."
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'below': \"Every request carries a `Kestrel-Signature` header, as shown in the example below:\". Link to or name the section instead.",
+          "line": 25
+        },
+        {
+          "rule": "no_relative_position",
+          "message": "Uses 'below': \"The event types you can receive are listed in the table below.\". Link to or name the section instead.",
+          "line": 39
+        },
+        {
+          "rule": "self_contained",
+          "message": "The page closes by pointing to a table of event types, but no such table or link is included, so readers cannot find which events they can receive."
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "pages": 13,
+    "pages_with_issues": 5,
+    "issues": 10,
+    "rules_skipped": []
+  }
+}

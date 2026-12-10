@@ -1,0 +1,16 @@
+# Structure-check rules. Every rule is on by default with the settings shown;
+# a rules file only needs the rules or settings you want to change.
+
+unique_title:
+  enabled: true
+
+description:
+  enabled: true
+  max_length: 200        # "short": longer descriptions are flagged
+
+no_relative_position:
+  enabled: true
+  words: [above, below]  # add more, e.g. "previous section", "following"
+
+self_contained:
+  enabled: true          # asks Claude; skip with --no-llm or set false
