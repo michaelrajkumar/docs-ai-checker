@@ -19,6 +19,10 @@ title and a one-line description. No answers were added.
 | Answer accuracy, index mode (3 runs each) | **95%** in every run | **100%** in every run |
 | Answer accuracy, full mode | 100% | 100% |
 
+The accuracy gain is one question out of 20. The useful part is that the
+report shows exactly why the agent got it wrong: it opened the wrong page,
+because nothing in the index said where the answer was.
+
 In **index mode** Claude works like a retrieval agent: it sees only the page
 titles and descriptions, opens one page, and answers from that page alone.
 Before the fix, the question *"What do I need to change so the built site
@@ -46,7 +50,7 @@ and after, the questions, and the raw results of every run.
 
 ## Quickstart (under 5 minutes)
 
-You need Python 3.10+ and an [Anthropic API key](https://console.anthropic.com/).
+You need Python 3.10+ and an [Anthropic API key](https://platform.claude.com/).
 
 ```bash
 git clone https://github.com/michaelrajkumar/docs-ai-checker.git

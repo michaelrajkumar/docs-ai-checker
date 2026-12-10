@@ -54,9 +54,9 @@ all along; the problem was finding the right page.
 answer that correctly repeated `customizing-your-theme.md` ("extra CSS ... added
 to the generated HTML document after the page content"). The grader believed
 otherwise from its own knowledge. The grader is now told to judge only against
-the expected answer. All results above come from runs after that fix; the
-before-full run was made with the earlier, stricter grader and still scored
-100%.
+the expected answer. All index-mode results, and the after-full run, come from
+runs after that fix. The before-full run was made with the earlier, stricter
+grader and still scored 100%.
 
 ## Files
 
